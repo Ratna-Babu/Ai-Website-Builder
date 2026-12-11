@@ -40,6 +40,7 @@ Most "AI site builders" hand you a code snippet and wish you luck. Forgely gives
 - ⚡ **It actually runs.** Node, `npm install` and Vite run *inside your browser tab* via WebContainers. No servers to spin up, no "copy this into CodeSandbox".
 - 🎯 **Edits, not rewrites.** Follow-ups change only the files that need changing — and every change is versioned, diffable and reversible.
 - 🖱️ **Click to edit.** Select anything in the preview and restyle it visually. Every tweak is a precise edit to the source code.
+- 🛟 **Resilient by default.** If a model is overloaded, Forgely switches to a backup model on the same key. If a reply is cut off part-way, it picks up where it stopped. No half-built projects.
 - 🚀 **Ship it.** Export a runnable zip, or publish to your own Netlify account in one click.
 
 > **Coming from v1?** Forgely 2.0 is a ground-up rewrite of the original Gemini + Convex prototype: real accounts, saved projects, any model, a live dev environment, incremental edits, version history and a visual editor. The original code lives on the [`v1` branch](https://github.com/Ratna-Babu/Ai-Website-Builder/tree/v1).
@@ -126,7 +127,9 @@ Ask for a change and only the affected files are rewritten. Every AI turn become
 | **Sharpen** | Turns a rough idea into a structured build brief, or a vague follow-up into a precise change request that names your real files. Streams live, with Undo. |
 | **Idea starters** | 15 detailed briefs (websites, apps, dashboards, playful) with category filters and shuffle. |
 | **Streaming generation** | Files stream into the editor; follow-ups rewrite only changed files; half-written files from a stopped stream are never applied. |
-| **Retry / Continue** | Retry a failed or stopped turn. If a reply hits the model's output limit, **Continue** finishes the unfinished files. |
+| **Automatic fallback** | If the chosen model is overloaded, out of quota, retired or silent for 90 seconds before it writes anything, the request moves to a backup model from the same provider (same key), and a notice says which model answered. |
+| **Auto-resume** | If the provider drops a reply part-way, or it hits the output limit, the server keeps the finished files, discards the half-written one and has the model write the rest — up to twice per reply. You see one continuous answer. |
+| **Retry / Continue** | Retry a failed or stopped turn, or **Continue** one that still ran out of room. |
 | **Follow-up suggestions** | Each reply ends with 2–3 one-click next steps. |
 | **Project knowledge** | Standing per-project instructions (brand, tone, rules) sent with every message. |
 | **Version history** | Snapshot per AI turn, manual checkpoints, file-by-file diffs, non-destructive restore. |
@@ -220,15 +223,33 @@ Open <http://localhost:3000>, sign up, add a key under **Settings → API keys**
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRatna-Babu%2FAi-Website-Builder&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,ENCRYPTION_KEY&envDescription=Supabase%20credentials%20and%20an%20encryption%20key&envLink=https%3A%2F%2Fgithub.com%2FRatna-Babu%2FAi-Website-Builder%23environment-variables&project-name=forgely&repository-name=forgely)
 
 1. Set up Supabase as in [Quick start](#-quick-start): run **all** migrations, including `0006_rate_limits.sql`.
-2. Click **Deploy with Vercel** (or import the repo in the Vercel dashboard) and fill in the four required environment variables. The build stops with a clear message if any is missing or malformed, naming the variable (never its value).
-3. In Supabase → **Authentication → URL configuration**, set the Site URL to your production URL and add `https://your-domain/auth/callback` to the redirect URLs. Update the callback URLs of any Google/GitHub OAuth apps too.
-4. For real sign-ups, configure **custom SMTP** in Supabase — the built-in email service only sends a few emails per hour.
-5. Recommended: put your Vercel functions in the region closest to your Supabase database (**Settings → Functions → Region**), and turn on Turnstile bot protection (see the environment variables).
-6. Using a custom domain? Set `NEXT_PUBLIC_SITE_URL` to it and redeploy, so link previews and the sitemap use it.
+2. Click **Deploy with Vercel** (or import the repo in the Vercel dashboard) and fill in the four required environment variables. Enable them for **Production and Preview**. The build stops with a clear message if any is missing or malformed, naming the variable (never its value).
+   - Mark `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as **Config**, not Secret. Vercel warns about the `NEXT_PUBLIC_` prefix, but these two are meant to reach the browser (your data is protected by row-level security). Keep the names exactly as they are.
+   - Mark `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY` and `GITHUB_TOKEN` as **Secret**. Use the same `ENCRYPTION_KEY` as your local setup, or saved API keys can't be decrypted.
+3. Make sure **Fluid compute** is on (**Settings → Functions**). It's the default for new projects; older projects need to switch it on, or the build fails with *"maxDuration between 1 and 60 for plan hobby"*.
+4. In Supabase → **Authentication → URL configuration**, set the Site URL to your production URL and add `https://your-domain/auth/callback` to the redirect URLs. Update the callback URLs of any Google/GitHub OAuth apps too.
+5. For real sign-ups, configure **custom SMTP** in Supabase — the built-in email service only sends a few emails per hour.
+6. Recommended: put your Vercel functions in the region closest to your Supabase database (**Settings → Functions → Region**), and turn on Turnstile bot protection (see the environment variables).
+7. Using a custom domain? Set `NEXT_PUBLIC_SITE_URL` to it and redeploy, so link previews and the sitemap use it.
+
+<details>
+<summary><b>Upgrading an existing Vercel project from v1</b></summary>
+<br/>
+
+The v1 project used Convex, and its Vercel settings still expect it. Before the first v2 deploy:
+
+- **Settings → Build & Deployment:** framework **Next.js**, and turn **Override off** for the Build, Install and Output settings. v1 overrode the build command with `npx convex deploy --cmd 'npm run build'`, which fails with *"CONVEX_DEPLOY_KEY for a production Convex deployment"*.
+- **Settings → Environment Variables:** delete `CONVEX_DEPLOY_KEY`, `NEXT_PUBLIC_CONVEX_URL` and the old Gemini key, then add the v2 variables above.
+- **Settings → Functions:** turn on **Fluid compute** (step 3).
+- Redeploy without the build cache.
+
+`npm warn ERESOLVE … eslint` lines in the install log are harmless: Next's ESLint plugins declare support up to ESLint 9, and the project uses 10.
+
+</details>
 
 **Production safeguards built in:** per-user rate limits on every AI route (with a small daily allowance when running on platform keys), optional captcha on auth forms, security headers (clickjacking protection, `nosniff`, strict referrer), environment validation at build and start-up, `robots.txt`, a sitemap and a generated link-preview image.
 
-**Function duration.** Generations stream for up to 5 minutes (`maxDuration = 300` on `/api/chat`), which fits Vercel's Hobby plan. On Pro you can raise it to 800 seconds for very large builds or slow reasoning models.
+**Function duration.** Generations stream for up to 5 minutes (`maxDuration = 300` on `/api/chat`), which fits Vercel's Hobby plan with Fluid compute. On Pro you can raise it to 800 seconds for very large builds or slow reasoning models. Don't lower it to 60 — most full builds take longer than that.
 
 <br/>
 
@@ -254,6 +275,7 @@ sequenceDiagram
 ```
 
 - **Model-agnostic protocol.** The model replies with explanation text plus a `<forge-artifact>` of complete files. It doesn't rely on tool calling, so it works with every model. The parser handles tags split across network chunks and never applies a half-written file.
+- **Fallback & resume.** Each request runs through `streamWithFallback` (`lib/ai/fallback.ts`): a failure before any text is written moves to the provider's backup models. A failure *after* text has been written is resumed instead: the server sends a `<forge-resume/>` marker (the parser drops the half-written file at that point) and asks the model for the remaining files, with the finished ones already in its project context.
 - **Server-side persistence.** The server applies each response to the stored project itself, so closing the tab mid-build never loses work. Manual edits autosave.
 - **Visual edits.** The generated app's dev build tags each JSX element with its source location (`data-vb-loc="file:line:col"`). Clicking an element in the preview maps it back to the exact node, which is edited with Babel + recast. Production builds and exports are untouched.
 - **Isolation.** Only workspace and share pages are cross-origin isolated (needed for WebContainers); the rest of the app behaves like a normal site.
@@ -271,7 +293,7 @@ app/
   api/                chat, plan, enhance, keys, models, deploy, github
 components/           UI: workspace, plan, explore, dashboard, settings, marketing, ui (shadcn)
 lib/
-  ai/                 provider registry, prompts, context budget, URL guard
+  ai/                 provider registry, prompts, context budget, fallback, URL guard
   artifact/           streaming artifact parser
   visual-edit/        AST transforms for the visual editor
   webcontainer/       boot, install, dev server
