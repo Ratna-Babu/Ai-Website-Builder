@@ -2,7 +2,7 @@
 
 <img src="app/icon.svg" width="72" height="72" alt="Forgely logo" />
 
-# Forgely — AI Website Builder
+# Forgely - AI Website Builder
 
 **Describe it. Watch it build. Ship it.**
 
@@ -26,7 +26,7 @@ by the AI model of your choice, with your own API keys.
   <a href="#-how-it-works"><b>How it works</b></a>
 </p>
 
-<img src="docs/media/hero.gif" width="100%" alt="Typing a prompt on the Forgely landing page and watching a full site build live" />
+<img width="1271" height="715" alt="Screenshot 2026-12-07 1328371" src="https://github.com/user-attachments/assets/0288e364-8009-4bb8-b6c9-8b8931b1588b" />
 
 </div>
 
@@ -53,7 +53,7 @@ Most "AI site builders" hand you a code snippet and wish you luck. Forgely gives
 
 Not sure exactly what you want? Switch the composer to **Plan first**. Forgely drafts a detailed design plan — pages and layout, colour palette (as swatches), typography, components, interactions, sample content and a build outline. Ask for changes, apply a quick tweak, edit it by hand or undo a revision. When it looks right, click **Looks good — build it**.
 
-<img src="docs/media/plan-mode.gif" width="100%" alt="Generating a design plan, tweaking it and accepting it to start the build" />
+
 
 ### 🛠️ A real dev environment in your browser
 
