@@ -11,6 +11,7 @@
 </a>
 
 <h1>Forgely - AI Website Builder</h1>
+<img src="app/icon.svg" width="72" height="72" alt="Forgely logo" />
 
 <p><b>Write a sentence or drop a screenshot.</b><br/>
 Forgely writes a real React app, runs it in your browser next to the chat,<br/>
@@ -45,8 +46,12 @@ and lets you shape it by talking or by clicking. Any model, your own keys.</p>
 
 One prompt in, a finished and running site out. Every file is streamed into a real dev environment inside the browser while you watch.
 
+
+
+
+
 <!-- VIDEO: full build walkthrough. Replace the next line with its GitHub link (https://github.com/user-attachments/assets/…). Keep the blank lines around it. -->
-https://github.com/user-attachments/assets/REPLACE-full-build
+[https://github.com/user-attachments/assets/REPLACE-full-build](https://github.com/user-attachments/assets/67e810f5-5051-48c9-ac81-11d22bfe3832)
 
 <br/>
 
@@ -87,7 +92,7 @@ Most AI site builders hand you a snippet and wish you luck. Forgely hands you **
     <td width="50%" valign="top">
       <!-- VIDEO 01: adding an API key -->
       <video src="https://github.com/user-attachments/assets/REPLACE-add-key" width="100%" controls muted playsinline></video>
-      <h3>01 &nbsp;🔑 Bring your own key</h3>
+      <h3>01 &nbsp;🔑 Bring your own key</h3> 
       Add a key for any provider under <b>Settings → API keys</b> and test it with one click. Keys are encrypted with AES-256-GCM on the server and never sent back to the browser. You only ever see the last four characters.
     </td>
     <td width="50%" valign="top">
@@ -100,7 +105,8 @@ Most AI site builders hand you a snippet and wish you luck. Forgely hands you **
   <tr>
     <td width="50%" valign="top">
       <!-- VIDEO 03: plan mode -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-plan-mode" width="100%" controls muted playsinline></video>
+      <video src="[https://github.com/user-attachments/assets/REPLACE-plan-mode](https://github.com/user-attachments/assets/c75c068e-815a-4dd8-8378-9777754bcb17)
+" width="100%" controls muted playsinline></video>
       <h3>03 &nbsp;📝 Plan first, then build</h3>
       Switch to <b>Plan first</b> and get a design plan before any code: pages and layout, a colour palette shown as swatches, typography, components and a build outline. Ask for changes or edit it by hand, then click <b>Looks good — build it</b>.
     </td>
