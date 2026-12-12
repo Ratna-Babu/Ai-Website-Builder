@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/providers";
 import { APP_NAME, APP_TAGLINE, APP_TITLE, siteUrl } from "@/lib/config";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
