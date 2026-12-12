@@ -20,15 +20,22 @@ by the AI model of your choice, with your own API keys.
 
 <p>
   <a href="https://ai-website-builder-mu.vercel.app"><b>Live demo</b></a> ·
+  <a href="#-see-it-in-action"><b>Demos</b></a> ·
+  <a href="#-everything-else"><b>Features</b></a> ·
   <a href="#-quick-start"><b>Quick start</b></a> ·
-  <a href="#-deploy-to-vercel"><b>Deploy</b></a> ·
-  <a href="#-features"><b>Features</b></a> ·
-  <a href="#-how-it-works"><b>How it works</b></a>
+  <a href="#-deploy-to-vercel"><b>Deploy</b></a>
 </p>
 
-<img width="1271" height="715" alt="Screenshot 2026-12-07 1328371" src="https://github.com/user-attachments/assets/0288e364-8009-4bb8-b6c9-8b8931b1588b" />
+<img width="100%" alt="Forgely screenshot" src="https://github.com/user-attachments/assets/0288e364-8009-4bb8-b6c9-8b8931b1588b" />
 
 </div>
+
+### ▶️ A website, start to finish
+
+From an empty prompt to a finished, running site — every file streamed into a real dev environment inside the browser.
+
+<!-- VIDEO: full build walkthrough. Replace the next line with its GitHub link (https://github.com/user-attachments/assets/…). -->
+https://github.com/user-attachments/assets/REPLACE-full-build
 
 <br/>
 
@@ -41,108 +48,96 @@ Most "AI site builders" hand you a code snippet and wish you luck. Forgely gives
 - 🎯 **Edits, not rewrites.** Follow-ups change only the files that need changing — and every change is versioned, diffable and reversible.
 - 🖱️ **Click to edit.** Select anything in the preview and restyle it visually. Every tweak is a precise edit to the source code.
 - 🛟 **Resilient by default.** If a model is overloaded, Forgely switches to a backup model on the same key. If a reply is cut off part-way, it picks up where it stopped. No half-built projects.
-- 🚀 **Ship it.** Export a runnable zip, or publish to your own Netlify account in one click.
+- 🚀 **Ship it.** Publish to your own Netlify account in one click, or export a runnable zip.
 
 > **Coming from v1?** Forgely 2.0 is a ground-up rewrite of the original Gemini + Convex prototype: real accounts, saved projects, any model, a live dev environment, incremental edits, version history and a visual editor. The original code lives on the [`v1` branch](https://github.com/Ratna-Babu/Ai-Website-Builder/tree/v1).
 
 <br/>
 
-## 🎬 Features
+## 🎬 See it in action
+
+### 🔑 Bring your own key
+
+Add an API key for any provider under **Settings → API keys** and check it with one click. Keys are encrypted with AES-256-GCM on the server and never sent back to the browser — you only ever see the last four characters.
+
+<!-- VIDEO: adding an API key. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-add-key
+
+### 🤖 Pick any model
+
+Switch models from the composer at any time. Models are grouped by provider, the ones without a key are greyed out, and you can type any model id a provider supports. Your choice is remembered per project.
+
+<!-- VIDEO: selecting a model. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-select-model
 
 ### 📝 Plan first, then build
 
-Not sure exactly what you want? Switch the composer to **Plan first**. Forgely drafts a detailed design plan — pages and layout, colour palette (as swatches), typography, components, interactions, sample content and a build outline. Ask for changes, apply a quick tweak, edit it by hand or undo a revision. When it looks right, click **Looks good — build it**.
+Not sure exactly what you want? Switch the composer to **Plan first**. Forgely drafts a detailed design plan — pages and layout, colour palette (shown as swatches), typography, components, interactions, sample content and a build outline. Ask for changes, apply a quick tweak, edit it by hand or undo a revision. When it looks right, click **Looks good — build it**.
 
+<!-- VIDEO: plan mode. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-plan-mode
 
+### 🖱️ Select & edit
 
-### 🛠️ A real dev environment in your browser
+Turn on **Visual edit**, click any element in the preview and change it in the Inspector: text, images and links; colours; typography; spacing; borders, radius and shadows; layout. Styles can target **Base, Hover, sm, md or lg**. Move, duplicate or delete elements, walk up to the parent via the breadcrumb, or hand the element to the AI with a request. Every change is an AST transform on the exact JSX node — your code stays clean, and every edit can be undone.
 
-Files stream into the editor as the model writes them. The terminal shows `npm install` running for any packages the AI adds, and the Vite preview hot-reloads as each file lands. Resize the preview to desktop, tablet or mobile, open the console, or jump to any file with <kbd>Ctrl</kbd> <kbd>K</kbd>.
+<!-- VIDEO: select & edit. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-select-edit
 
-<img src="docs/media/live-build.gif" width="100%" alt="Files streaming into the editor, npm install in the terminal and the preview reloading" />
+### 🌍 Explore, like & fork
 
-### 🖱️ Click-to-edit visual editor
+A public gallery of community builds, sorted by **Trending**, **Most liked** or **Newest**. Open any project to see who made it, which model built it and a short description, try the live preview, like it — and fork it into your own studio to keep building.
 
-Turn on **Visual edit**, click any element in the preview, and change it in the Inspector: text, images and links; colours; typography; spacing; borders, radius and shadows; layout (flex, alignment, sizing). Styles can target **Base, Hover, sm, md or lg**. Move, duplicate or delete elements, walk up to the parent via the breadcrumb, or hand the element to the AI with a request.
+<!-- VIDEO: explore, like and fork. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-explore
 
-Every change is an AST transform on the exact JSX node — your code stays clean, and every edit can be undone.
+### 🚀 One-click publish
 
-<img src="docs/media/visual-edit.gif" width="100%" alt="Selecting a button in the preview and changing its colour, text and position" />
+Publishing runs `vite build` inside the browser and deploys the result to your own Netlify account, with client-side routing set up. Publishing again updates the same URL.
 
-### 🔁 Follow-ups, diffs & version history
+<!-- VIDEO: publishing. Replace the next line with its GitHub link. -->
+https://github.com/user-attachments/assets/REPLACE-publish
 
-Ask for a change and only the affected files are rewritten. Every AI turn becomes a snapshot with a **Changes** view (a file-by-file diff), and you can save checkpoints of your own. Restoring is non-destructive — you can always go back to where you were.
-
-<img src="docs/media/follow-ups.gif" width="100%" alt="Asking for a change, viewing the diff of changed files and restoring an earlier version" />
-
-### And there's more
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/media/image-to-site.gif" width="100%" alt="Pasting a screenshot into the chat and getting a working page" />
-      <h4>🖼️ Screenshot → site</h4>
-      Paste, drop or upload a screenshot or mockup. Vision models rebuild it as a working React page.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/media/any-model.gif" width="100%" alt="Adding an API key in Settings and switching models in the picker" />
-      <h4>🔑 Any model, your keys</h4>
-      Add a key per provider, test it with one click, and switch models per project. Keys are AES-256-GCM encrypted and never sent back to the browser.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/media/auto-fix.gif" width="100%" alt="A runtime error being fixed automatically by the AI" />
-      <h4>🩹 Errors fix themselves</h4>
-      Vite and runtime errors surface with a <b>Fix with AI</b> button. Turn on <b>Auto-fix</b> and leftover errors are sent back to the model automatically.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/media/explore.gif" width="100%" alt="Browsing the Explore gallery, opening a project and forking it" />
-      <h4>🌍 Explore, like & fork</h4>
-      A public gallery of community builds — Trending, Most liked or Newest. Open any project for a live preview, like it, and fork it into your own studio.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/media/publish.gif" width="100%" alt="Publishing a project to Netlify and opening the live URL" />
-      <h4>🚀 One-click publish</h4>
-      Runs <code>vite build</code> in the browser and deploys to your own Netlify account. Publishing again updates the same URL.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/media/studio.gif" width="100%" alt="The studio home page and the projects library" />
-      <h4>🏠 Your studio</h4>
-      Idea starters, recent projects and community highlights on Home; a full project library with filters, search, sorting and grid or list views.
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary><b>Full feature list</b></summary>
 <br/>
+
+## 🧰 Everything else
+
+**Building**
 
 | | |
 |---|---|
-| **Accounts** | Email/password, magic link, Google and GitHub sign-in (Supabase Auth), password reset. |
-| **Plan mode** | Design plans before code on the starting page; a **Plan** chat mode inside projects to discuss or debug without touching code, then **Build this plan**. |
-| **Sharpen** | Turns a rough idea into a structured build brief, or a vague follow-up into a precise change request that names your real files. Streams live, with Undo. |
+| **Live dev environment** | Node, `npm install` and Vite run in the browser via WebContainers, with hot reload, a terminal, and any npm packages the AI adds. Preview at desktop, tablet or mobile width. |
+| **Streaming generation** | Files stream into the editor as the model writes them; the preview reloads as each one lands. |
+| **Follow-ups** | Only the files that need to change are rewritten. Each reply ends with 2–3 one-click next steps. |
+| **Image → site** | Paste, drop or upload a screenshot or mockup and a vision model rebuilds it as a working page. |
+| **Sharpen** | Turns a rough idea into a structured build brief — or a vague follow-up into a precise change request that names your real files. Streams live, with Undo. |
 | **Idea starters** | 15 detailed briefs (websites, apps, dashboards, playful) with category filters and shuffle. |
-| **Streaming generation** | Files stream into the editor; follow-ups rewrite only changed files; half-written files from a stopped stream are never applied. |
+| **Project knowledge** | Standing per-project instructions (brand, tone, rules) sent with every message. |
+| **Plan chat mode** | Inside a project, switch the chat to **Plan** to discuss or debug without touching code, then **Build this plan**. |
+
+**Reliability**
+
+| | |
+|---|---|
 | **Automatic fallback** | If the chosen model is overloaded, out of quota, retired or silent for 90 seconds before it writes anything, the request moves to a backup model from the same provider (same key), and a notice says which model answered. |
 | **Auto-resume** | If the provider drops a reply part-way, or it hits the output limit, the server keeps the finished files, discards the half-written one and has the model write the rest — up to twice per reply. You see one continuous answer. |
+| **Error auto-fix** | Vite and runtime errors show a **Fix with AI** button. With **Auto-fix** on, leftover errors are sent back to the model automatically. |
+| **Version history & diffs** | Every AI turn is a snapshot with a file-by-file **Changes** view; save your own checkpoints too. Restoring is non-destructive. |
 | **Retry / Continue** | Retry a failed or stopped turn, or **Continue** one that still ran out of room. |
-| **Follow-up suggestions** | Each reply ends with 2–3 one-click next steps. |
-| **Project knowledge** | Standing per-project instructions (brand, tone, rules) sent with every message. |
-| **Version history** | Snapshot per AI turn, manual checkpoints, file-by-file diffs, non-destructive restore. |
-| **Visual editor** | Text, images, links, colours, typography, spacing, borders, layout, responsive and hover variants, move/duplicate/delete, raw class editing, undo. |
-| **Console & terminal** | The app's `console.*` output and uncaught errors with filter and search; a full terminal for the dev server. |
-| **Share & fork** | Read-only public link with live preview and code; anyone can fork it. |
-| **Explore & Featured** | Opt-in public gallery with likes, maker, model and description; a Featured shelf on the landing page. |
-| **Publish & export** | One-click Netlify deploys, or download a runnable Vite project as a zip. |
-| **Usage** | Tokens per day and per model over the last 30 days. |
-| **Command palette** | <kbd>Ctrl/⌘ K</kbd> for any action or file, <kbd>Ctrl/⌘ J</kbd> terminal, <kbd>Ctrl/⌘ ⇧ E</kbd> visual edit, <kbd>Ctrl/⌘ ⇧ S</kbd> checkpoint. |
-| **Light & dark** | A warm, editorial design system across the whole app. |
 
-</details>
+**Workspace & sharing**
+
+| | |
+|---|---|
+| **Your studio** | Home with idea cards, recent projects and community highlights; a project library with filters, search, sorting and grid or list views. |
+| **Share links** | A read-only public link with live preview and code that anyone can fork. |
+| **Featured** | A shelf on the landing page with the most liked builds, this month or all time. |
+| **Export** | Download a runnable Vite project as a zip (`npm i && npm run dev`). |
+| **Console & terminal** | The app's `console.*` output and uncaught errors, with filter and search; send any error to the AI. |
+| **Command palette** | <kbd>Ctrl/⌘ K</kbd> for any action or file, <kbd>Ctrl/⌘ J</kbd> terminal, <kbd>Ctrl/⌘ ⇧ E</kbd> visual edit, <kbd>Ctrl/⌘ ⇧ S</kbd> checkpoint. |
+| **Usage** | Tokens per day and per model over the last 30 days. |
+| **Accounts** | Email/password, magic link, Google and GitHub sign-in, password reset. |
+| **Light & dark** | A warm, editorial design system across the whole app. |
 
 <br/>
 
