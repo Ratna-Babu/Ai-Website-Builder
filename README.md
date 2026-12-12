@@ -46,12 +46,8 @@ and lets you shape it by talking or by clicking. Any model, your own keys.</p>
 
 One prompt in, a finished and running site out. Every file is streamed into a real dev environment inside the browser while you watch.
 
-
-
-
-
 <!-- VIDEO: full build walkthrough. Replace the next line with its GitHub link (https://github.com/user-attachments/assets/…). Keep the blank lines around it. -->
-[https://github.com/user-attachments/assets/REPLACE-full-build](https://github.com/user-attachments/assets/67e810f5-5051-48c9-ac81-11d22bfe3832)
+https://github.com/user-attachments/assets/f23f19aa-d4a0-4e2b-9bc3-084ac370d638
 
 <br/>
 
@@ -91,13 +87,13 @@ Most AI site builders hand you a snippet and wish you luck. Forgely hands you **
   <tr>
     <td width="50%" valign="top">
       <!-- VIDEO 01: adding an API key -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-add-key" width="100%" controls muted playsinline></video>
+      <video src="https://github.com/user-attachments/assets/0e9bb5e4-0bf2-4fb7-bd6d-80350d907b1b" width="100%" controls muted playsinline></video>
       <h3>01 &nbsp;🔑 Bring your own key</h3> 
       Add a key for any provider under <b>Settings → API keys</b> and test it with one click. Keys are encrypted with AES-256-GCM on the server and never sent back to the browser. You only ever see the last four characters.
     </td>
     <td width="50%" valign="top">
       <!-- VIDEO 02: selecting a model -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-select-model" width="100%" controls muted playsinline></video>
+      <video src=https://github.com/user-attachments/assets/a0120902-162f-476d-a2ff-93cd2647174a" width="100%" controls muted playsinline></video>
       <h3>02 &nbsp;🤖 Pick any model</h3>
       Switch models right from the composer. They're grouped by provider, the ones without a key are greyed out, and you can type any model id the provider supports. Your choice is remembered per project.
     </td>
@@ -105,14 +101,13 @@ Most AI site builders hand you a snippet and wish you luck. Forgely hands you **
   <tr>
     <td width="50%" valign="top">
       <!-- VIDEO 03: plan mode -->
-      <video src="[https://github.com/user-attachments/assets/REPLACE-plan-mode](https://github.com/user-attachments/assets/c75c068e-815a-4dd8-8378-9777754bcb17)
-" width="100%" controls muted playsinline></video>
+      <video src="https://github.com/user-attachments/assets/7995b890-5b68-49c1-a871-67ff6294cedc" width="100%" controls muted playsinline></video>
       <h3>03 &nbsp;📝 Plan first, then build</h3>
       Switch to <b>Plan first</b> and get a design plan before any code: pages and layout, a colour palette shown as swatches, typography, components and a build outline. Ask for changes or edit it by hand, then click <b>Looks good — build it</b>.
     </td>
     <td width="50%" valign="top">
       <!-- VIDEO 04: select & edit -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-select-edit" width="100%" controls muted playsinline></video>
+      <video src="https://github.com/user-attachments/assets/a69f57df-af1c-491a-ae8a-308ffe6d30d6" width="100%" controls muted playsinline></video>
       <h3>04 &nbsp;🖱️ Select &amp; edit</h3>
       Turn on <b>Visual edit</b>, click anything in the preview and restyle it in the Inspector: text, colours, typography, spacing, borders and layout, with Hover and breakpoint variants. Each change edits the exact JSX node, and every edit can be undone.
     </td>
@@ -120,13 +115,13 @@ Most AI site builders hand you a snippet and wish you luck. Forgely hands you **
   <tr>
     <td width="50%" valign="top">
       <!-- VIDEO 05: publishing -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-publish" width="100%" controls muted playsinline></video>
+      <video src="https://github.com/user-attachments/assets/403df52d-acf7-4867-b2ed-b29b308527c9" width="100%" controls muted playsinline></video>
       <h3>05 &nbsp;🚀 One-click publish</h3>
       Publishing runs <code>vite build</code> inside the browser and deploys the result to your own Netlify account, with client-side routing set up. Publish again and the same URL updates.
     </td>
     <td width="50%" valign="top">
       <!-- VIDEO 06: explore, like and fork -->
-      <video src="https://github.com/user-attachments/assets/REPLACE-explore" width="100%" controls muted playsinline></video>
+      <video src="https://github.com/user-attachments/assets/7e7ef2ea-4cad-4e01-98c2-15719257d6b4" width="100%" controls muted playsinline></video>
       <h3>06 &nbsp;🌍 Explore, like &amp; fork</h3>
       A public gallery of community builds, sorted by <b>Trending</b>, <b>Most liked</b> or <b>Newest</b>. Try any project's live preview, see which model built it, like it, and fork it into your own studio to keep building.
     </td>
