@@ -18,6 +18,7 @@ import {
 import { streamWithFallback } from "@/lib/ai/fallback";
 import { MissingKeyError, resolveModel } from "@/lib/ai/provider";
 import { getModelInfo, modelLabel, supportsVision } from "@/lib/ai/registry";
+import { buildThinkingOptions } from "@/lib/ai/thinking";
 import { applyResponse, compactForHistory, fileProgress, RESUME_MARK } from "@/lib/artifact/parser";
 import { isStarterApp, withManagedFiles } from "@/lib/template/files";
 import type { Attachment, FileMap, MessageKind, MessageRow, Usage } from "@/lib/types";
@@ -161,6 +162,8 @@ export const POST = withErrors(async (req: Request): Promise<Response> => {
           maxOutputTokens: plan ? Math.min(info?.maxOutputTokens ?? 8000, 8000) : (info?.maxOutputTokens ?? 16000),
           abortSignal: signal,
           maxRetries: 1,
+          // Builds shouldn't sit in silent thinking for minutes; plans keep the model's default.
+          ...(plan ? {} : { providerOptions: buildThinkingOptions(ref) }),
         });
       },
     });
