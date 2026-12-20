@@ -302,7 +302,7 @@ npm install
 cp .env.example .env.local
 ```
 
-**1. Set up the database.** In your Supabase project, run the SQL files in [`supabase/migrations`](supabase/migrations) **in order** (`0001` → `0006`). They create the tables, row-level security policies, the profile trigger, storage buckets, likes, the Explore feed and per-user rate limits.
+**1. Set up the database.** In your Supabase project, run the SQL files in [`supabase/migrations`](supabase/migrations) **in order** (`0001` → `0007`). They create the tables, row-level security policies, the profile trigger, storage buckets, likes, the Explore feed and per-user rate limits.
 
 ```bash
 npx supabase link && npx supabase db push
@@ -354,7 +354,7 @@ Open <http://localhost:3000>, sign up, add a key under **Settings → API keys**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRatna-Babu%2FAi-Website-Builder&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY,ENCRYPTION_KEY&envDescription=Supabase%20credentials%20and%20an%20encryption%20key&envLink=https%3A%2F%2Fgithub.com%2FRatna-Babu%2FAi-Website-Builder%23environment-variables&project-name=forgely&repository-name=forgely)
 
-1. Set up Supabase as in [Quick start](#-quick-start): run **all** migrations, including `0006_rate_limits.sql`.
+1. Set up Supabase as in [Quick start](#-quick-start): run **all** migrations, including the newest ones (`0006_rate_limits.sql`, `0007_explore_default.sql`).
 2. Click **Deploy with Vercel** (or import the repo in the Vercel dashboard) and fill in the four required environment variables. Enable them for **Production and Preview**. If any is missing or malformed, the build stops and names the variable (never its value).
    - Mark `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as **Config**, not Secret. Vercel warns about the `NEXT_PUBLIC_` prefix, but these two are meant to reach the browser (row-level security protects your data). Keep the names exactly as they are.
    - Mark `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY` and `GITHUB_TOKEN` as **Secret**. Use the same `ENCRYPTION_KEY` as your local setup, or saved API keys can't be decrypted.
@@ -394,7 +394,7 @@ The v1 project used Convex, and its Vercel settings still expect it. Before the 
 - Row-level security on every table. API keys have **no** client policies: only server routes read them, with the service role, after verifying the session.
 - Provider and Netlify tokens are encrypted with AES-256-GCM and never returned to the browser (only a hint of the last 4 characters).
 - Custom model endpoints pointing at private or loopback addresses are rejected in production (SSRF guard) unless explicitly allowed.
-- Explore only lists projects whose owners opt in. Like counts come from `security definer` functions, so nobody can list who liked what, and email addresses are never exposed.
+- Projects are shared to Explore by default once they have been built, and owners can make any project private from **Share**. Like counts come from `security definer` functions, so nobody can list who liked what, and email addresses are never exposed.
 - Per-user rate limits are counted in Postgres (`consume_rate_limit`, callable only by the server). Requests on platform keys also have a daily allowance, and are refused outright if the limiter is unavailable, so a misconfigured deploy can't run up your bill.
 - Every API route returns structured `{ error, code }` errors. Provider and database errors are translated into clear, actionable messages.
 

@@ -33,6 +33,11 @@ export async function createProject(opts: { title?: string; files?: FileMap; for
       title: opts.title ?? "Untitled project",
       files: opts.files ?? TEMPLATE_FILES,
       forked_from: opts.forkedFrom ?? null,
+      // Shared to Explore by default; the owner can make it private from Share.
+      // Explore only lists it once it has been built at least once.
+      visibility: "public",
+      share_slug: nanoid(10),
+      listed: true,
     })
     .select("id")
     .single();

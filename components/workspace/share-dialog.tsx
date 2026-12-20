@@ -45,7 +45,7 @@ export function ShareDialog({ projectId, title, visibility, shareSlug, listed, d
   async function toggle(next: boolean) {
     setBusy(true);
     const update = next
-      ? { visibility: "public" as const, share_slug: shareSlug ?? nanoid(10) }
+      ? { visibility: "public" as const, share_slug: shareSlug ?? nanoid(10), listed: true }
       : { visibility: "private" as const, share_slug: shareSlug, listed: false };
     const { error } = await createClient().from("projects").update(update).eq("id", projectId);
     setBusy(false);
@@ -92,7 +92,10 @@ export function ShareDialog({ projectId, title, visibility, shareSlug, listed, d
             <DialogTitle className="font-display text-3xl font-normal">
               Show it <em className="text-ember">off</em>.
             </DialogTitle>
-            <DialogDescription>A public link lets anyone view the live app and fork their own copy. Your project stays yours.</DialogDescription>
+            <DialogDescription>
+              Projects are public and listed in Explore by default, so anyone can view the live app and fork their own copy. Your project stays
+              yours. Switch sharing off to keep it private.
+            </DialogDescription>
           </DialogHeader>
 
           {/* ticket */}
